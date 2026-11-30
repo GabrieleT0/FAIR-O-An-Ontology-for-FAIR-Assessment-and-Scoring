@@ -1,10 +1,11 @@
 PREFIX fairo: <https://w3id.org/fair-o#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
 
 # @bind digitalObject subPrinciple
 
 SELECT ?digitalObject ?subPrinciple
-       ?toolGraph1 ?assessment1 ?result1 ?outcome1
-       ?toolGraph2 ?assessment2 ?result2 ?outcome2
+       ?toolGraph1 ?assessment1 ?result1 ?outcome1 ?date1 ?scope1
+       ?toolGraph2 ?assessment2 ?result2 ?outcome2 ?date2 ?scope2
 WHERE {
   # Bind ?digitalObject and ?subPrinciple from the query runner to inspect a
   # concrete cross-tool disagreement, for example:
@@ -16,19 +17,45 @@ WHERE {
     (<https://w3id.org/fair-o/graph/fuji> <https://w3id.org/fair-o/graph/kgheartbeat>)
   }
 
+  {
+    SELECT ?toolGraph1 ?digitalObject (MAX(?observedDate) AS ?date1)
+    WHERE {
+      GRAPH ?toolGraph1 {
+        ?digitalObject fairo:wasAssessedBy ?observedAssessment .
+        ?observedAssessment a fairo:FAIRAssessment ; prov:endedAtTime ?observedDate .
+      }
+    }
+    GROUP BY ?toolGraph1 ?digitalObject
+  }
+
+  {
+    SELECT ?toolGraph2 ?digitalObject (MAX(?observedDate) AS ?date2)
+    WHERE {
+      GRAPH ?toolGraph2 {
+        ?digitalObject fairo:wasAssessedBy ?observedAssessment .
+        ?observedAssessment a fairo:FAIRAssessment ; prov:endedAtTime ?observedDate .
+      }
+    }
+    GROUP BY ?toolGraph2 ?digitalObject
+  }
+
   GRAPH ?toolGraph1 {
     ?digitalObject fairo:wasAssessedBy ?assessment1 .
     ?assessment1 a fairo:FAIRAssessment ;
+                 prov:endedAtTime ?date1 ;
                  fairo:hasSubPrincipleResult ?result1 .
     ?result1 fairo:forSubPrinciple ?subPrinciple ;
+             fairo:assessmentScope ?scope1 ;
              fairo:testResult ?outcome1 .
   }
 
   GRAPH ?toolGraph2 {
     ?digitalObject fairo:wasAssessedBy ?assessment2 .
     ?assessment2 a fairo:FAIRAssessment ;
+                 prov:endedAtTime ?date2 ;
                  fairo:hasSubPrincipleResult ?result2 .
     ?result2 fairo:forSubPrinciple ?subPrinciple ;
+             fairo:assessmentScope ?scope2 ;
              fairo:testResult ?outcome2 .
   }
 

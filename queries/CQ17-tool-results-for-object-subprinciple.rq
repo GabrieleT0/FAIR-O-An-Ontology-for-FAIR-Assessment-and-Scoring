@@ -1,12 +1,13 @@
 PREFIX fairo: <https://w3id.org/fair-o#>
 PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 # @bind digitalObject subPrinciple
 
 SELECT ?digitalObject ?title ?subPrinciple ?subPrincipleLabel
        ?toolGraph ?tool ?toolLabel ?assessment ?result ?scope
-       ?value ?outcome ?outcomeLabel ?evidence
+       ?value ?outcome ?outcomeLabel ?evidence ?evidenceNode ?evidenceSource ?assessmentDate
 WHERE {
   # Bind ?digitalObject and ?subPrinciple from the query runner, for example:
   # --object https://w3id.org/fair-o/resource/dataset_2000-us-census-rdf
@@ -15,6 +16,7 @@ WHERE {
   GRAPH ?toolGraph {
     ?digitalObject fairo:wasAssessedBy ?assessment .
     ?assessment a fairo:FAIRAssessment ;
+                prov:endedAtTime ?assessmentDate ;
                 fairo:hasSubPrincipleResult ?result .
     ?result a fairo:SubPrincipleResult ;
             fairo:forSubPrinciple ?subPrinciple ;
@@ -25,11 +27,29 @@ WHERE {
     OPTIONAL { ?digitalObject dct:title ?title . }
     OPTIONAL { ?result fairo:assessmentScope ?scope . }
     OPTIONAL { ?result fairo:value ?value . }
-    OPTIONAL { ?result fairo:evidence ?evidence . }
+    OPTIONAL {
+      ?result fairo:hasEvidence ?evidenceNode .
+      OPTIONAL { ?evidenceNode dct:description ?description . }
+      OPTIONAL { ?evidenceNode (dct:source|prov:wasDerivedFrom) ?evidenceSource . }
+    }
+    OPTIONAL { ?result fairo:evidence ?legacyEvidence . }
     OPTIONAL { ?tool rdfs:label ?toolLabel . }
   }
 
+  BIND(COALESCE(?description, ?legacyEvidence) AS ?evidence)
   OPTIONAL { ?subPrinciple rdfs:label ?subPrincipleLabel . }
   OPTIONAL { ?outcome rdfs:label ?outcomeLabel . }
+
+  MINUS {
+    SELECT DISTINCT ?toolGraph ?digitalObject ?assessment
+    WHERE {
+      GRAPH ?toolGraph {
+        ?digitalObject fairo:wasAssessedBy ?assessment, ?laterAssessment .
+        ?assessment a fairo:FAIRAssessment ; prov:endedAtTime ?earlierDate .
+        ?laterAssessment a fairo:FAIRAssessment ; prov:endedAtTime ?laterDate .
+        FILTER(?laterDate > ?earlierDate)
+      }
+    }
+  }
 }
 ORDER BY ?digitalObject ?subPrinciple ?toolGraph ?tool ?result

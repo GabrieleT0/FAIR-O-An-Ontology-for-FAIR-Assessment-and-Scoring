@@ -1,6 +1,8 @@
 PREFIX fairo: <https://w3id.org/fair-o#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
 
-SELECT ?assessment ?subPrinciple ?result ?value ?outcome ?evidence
+SELECT ?assessment ?subPrinciple ?result ?value ?outcome ?evidence ?evidenceNode ?evidenceSource
 WHERE {
   ?assessment a fairo:FAIRAssessment ;
               fairo:hasSubPrincipleResult ?result .
@@ -16,7 +18,11 @@ WHERE {
   }
 
   OPTIONAL {
-    ?result fairo:evidence ?evidence .
+    ?result fairo:hasEvidence ?evidenceNode .
+    OPTIONAL { ?evidenceNode dct:description ?description . }
+    OPTIONAL { ?evidenceNode (dct:source|prov:wasDerivedFrom) ?evidenceSource . }
   }
+  OPTIONAL { ?result fairo:evidence ?legacyEvidence . }
+  BIND(COALESCE(?description, ?legacyEvidence) AS ?evidence)
 }
 ORDER BY ?assessment ?subPrinciple
