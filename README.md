@@ -41,7 +41,8 @@ The [queries](queries) folder contains competency queries (CQ1-CQ17) that exerci
 
 ### Integrated results (results/integrated)
 
-- The integrated KG is the root-level TriG dataset [FAIR-O_data.trig](FAIR-O_data.trig). It combines the FAIR-O assessment instances produced from KGHeartBeat, FairChecker, and F-UJI into one RDF dataset, while keeping each tool's assertions in separate named graphs so their results can be queried together and compared without losing provenance.
+- The integrated KG is the root-level TriG dataset [FAIR-O_data.trig](FAIR-O_data.trig). It contains the 1,255 resources with matching canonical identifiers in KGHeartBeat, FAIRChecker, and F-UJI. Each tool's assertions remain in a separate named graph, and the individual source exports provide the full collections.
+- The cross-tool comparison uses 2026-04-01 as the common reference date for all three tools. CQ15–CQ17 use the latest available assessment for each resource and tool. 
 - The folder `results/integrated` contains the CSV outputs produced when CQs are executed over this integrated KG. These outputs are produced by running the query runner with the `--rebuild-integrated` or `--integrated` options.
 - Key files you'll find there:
 	- `FAIR-O_data.trig` (the integrated named-graph KG, stored at the repository root)
@@ -54,7 +55,7 @@ How to unpack and inspect the CSV results
 
 ```bash
 # from the repository root
-tar -xzf results/integrated/cqs_results_csv.tar.gz -C results/integrated
+tar -xzf results/integrated/cqs_results_csv.tar.gz
 ls -lh results/integrated/*.csv
 # quick preview of a CSV
 head -n 20 results/integrated/CQ1-assessed-object.csv
@@ -77,7 +78,7 @@ Notes
 
 - The integrated CSV outputs are generated from the union of tool-specific graphs, so they are useful to compare outcomes across tools for the same assessed objects and sub-principles.
 - Column names in each CSV correspond to the SELECT variables of the CQ SPARQL files — inspect the corresponding query in the `queries/` folder for the exact mapping (for example, see `queries/CQ17-tool-results-for-object-subprinciple.rq`).
-- If you need programmatic RDF output instead of CSV, [FAIR-O_data.trig](FAIR-O_data.trig) contains the full integrated FAIR-O KG produced by the conversion scripts.
+- [FAIR-O_data.trig](FAIR-O_data.trig) contains the RDF for the shared evaluation cohort.
 
 ## Scripts
 
@@ -142,10 +143,10 @@ remain in tool-specific named graphs and namespaces.
 
 ```bash
 python src/validate_data.py \
-	--data FAIR-O_data.ttl \
+  --data FAIR-O_data.trig \
 	--shapes FAIR-O_shape.ttl \
-	--ontology FAIR-O.ttl \
-	--report results/shacl-validation-report.ttl
+  --no-ontology --inference none \
+  --report results/integrated/shacl-validation-report.ttl
 ```
 
 The command prints the validation report and returns a non-zero exit code when constraints are violated.
