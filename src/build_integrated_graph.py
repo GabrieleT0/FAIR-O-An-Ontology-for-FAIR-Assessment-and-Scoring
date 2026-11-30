@@ -1,21 +1,21 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import quote
 
-from rdflib import Dataset, Graph, URIRef
-from rdflib.namespace import DCTERMS
+from rdflib import BNode, Dataset, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, RDF
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ONTOLOGY_FILE = BASE_DIR / "FAIR-O.ttl"
 DEFAULT_OUTPUT = BASE_DIR / "FAIR-O_data.trig"
 
-FAIRO = "https://w3id.org/fair-o#"
+FAIRO = Namespace("https://w3id.org/fair-o#")
 RESOURCE_BASE = "https://w3id.org/fair-o/resource/"
 GRAPH_BASE = "https://w3id.org/fair-o/graph/"
-WAS_ASSESSED_BY = URIRef(f"{FAIRO}wasAssessedBy")
 
 ASSESSMENT_SOURCES = {
     "fuji": BASE_DIR / "data" / "F-UJI_assessment" / "fuji_assessment_fair-o.ttl",
@@ -57,12 +57,35 @@ def tool_owned_iri(tool_id: str, value: URIRef) -> URIRef:
     return value
 
 
+def migrate_legacy_evidence(graph: Graph, tool_id: str) -> None:
+    """Expose legacy evidence descriptions as addressable entities in the integrated graph."""
+    evidence_namespace = Namespace(f"{RESOURCE_BASE}{tool_id}/evidence/")
+    graph.bind(f"{tool_id}_evidence", evidence_namespace)
+
+    for result in graph.subjects(RDF.type, FAIRO.SubPrincipleResult):
+        if (result, FAIRO.hasEvidence, None) in graph:
+            continue
+
+        for description in graph.objects(result, FAIRO.evidence):
+            if not isinstance(description, Literal) or not str(description).strip():
+                continue
+
+            evidence = BNode()
+            if isinstance(result, URIRef):
+                key = f"{result.n3()} {description.n3()}"
+                evidence = evidence_namespace[f"e_{sha256(key.encode('utf-8')).hexdigest()}"]
+
+            graph.add((result, FAIRO.hasEvidence, evidence))
+            graph.add((evidence, RDF.type, FAIRO.Evidence))
+            graph.add((evidence, DCTERMS.description, description))
+
+
 def add_assessment_graph(dataset: Dataset, tool_id: str, source_file: Path) -> int:
     source = Graph()
     source.parse(source_file, format="turtle")
     object_map = {
         subject: canonical_object_iri(source, subject)
-        for subject in source.subjects(WAS_ASSESSED_BY, None)
+        for subject in source.subjects(FAIRO.wasAssessedBy, None)
         if isinstance(subject, URIRef)
     }
     target = dataset.graph(URIRef(f"{GRAPH_BASE}{tool_id}"))
@@ -79,6 +102,36 @@ def add_assessment_graph(dataset: Dataset, tool_id: str, source_file: Path) -> i
     return len(target)
 
 
+def remove_nodes(graph: Graph, nodes: set) -> None:
+    for node in nodes:
+        graph.remove((node, None, None))
+        graph.remove((None, None, node))
+
+
+def retain_shared_resources(graphs: list[Graph]) -> None:
+    assessed_resources = [
+        set(graph.subjects(FAIRO.wasAssessedBy)) for graph in graphs
+    ]
+    shared_resources = set.intersection(*assessed_resources)
+    if not shared_resources:
+        raise ValueError("The assessment graphs have no shared resource identifiers.")
+
+    for graph, resources in zip(graphs, assessed_resources):
+        remove_nodes(graph, resources - shared_resources)
+        # Drop associated nodes only when no retained record references them.
+        for node_class, link in (
+            (FAIRO.FAIRAssessment, FAIRO.wasAssessedBy),
+            (FAIRO.SubPrincipleResult, FAIRO.hasSubPrincipleResult),
+            (FAIRO.CalculationAlgorithm, FAIRO.computedUsing),
+            (FAIRO.ScoringFunction, FAIRO.appliesScoringFunction),
+            (FAIRO.AggregationMethod, FAIRO.usesAggregationMethod),
+            (FAIRO.Evidence, FAIRO.hasEvidence),
+        ):
+            described = set(graph.subjects(RDF.type, node_class))
+            referenced = set(graph.objects(None, link))
+            remove_nodes(graph, described - referenced)
+
+
 def build_integrated_dataset() -> Dataset:
     dataset = Dataset()
     dataset.default_union = True
@@ -88,6 +141,14 @@ def build_integrated_dataset() -> Dataset:
         if not source_file.is_file():
             raise FileNotFoundError(f"Assessment graph not found: {source_file}")
         add_assessment_graph(dataset, tool_id, source_file)
+
+    tool_graphs = {
+        tool_id: dataset.graph(URIRef(f"{GRAPH_BASE}{tool_id}"))
+        for tool_id in ASSESSMENT_SOURCES
+    }
+    retain_shared_resources(list(tool_graphs.values()))
+    for tool_id, graph in tool_graphs.items():
+        migrate_legacy_evidence(graph, tool_id)
     return dataset
 
 
@@ -98,7 +159,7 @@ def write_integrated_dataset(dataset: Dataset, output_file: Path) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build one named-graph RDF dataset from all FAIR assessment tools.",
+        description="Build one named-graph RDF dataset for resources assessed by every tool.",
     )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output TriG file.")
     return parser.parse_args()

@@ -164,7 +164,14 @@
     sh:property [
         sh:path fairo:forSubPrinciple ;
         sh:nodeKind sh:IRI ;
-        sh:class fairVocab:FAIR-SubPrinciple ;
+        # Match the FAIR Vocabulary's enumerated FAIR-SubPrinciple class offline.
+        # https://w3id.org/fair/principles/latest/FAIR-SubPrinciple
+        sh:in (
+            fairVocab:F1 fairVocab:F2 fairVocab:F3 fairVocab:F4
+            fairVocab:A1 fairVocab:A1.1 fairVocab:A1.2 fairVocab:A2
+            fairVocab:I1 fairVocab:I2 fairVocab:I3
+            fairVocab:R1 fairVocab:R1.1 fairVocab:R1.2 fairVocab:R1.3
+        ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A sub-principle result must refer to exactly one FAIR sub-principle." ;
@@ -207,9 +214,21 @@
     sh:property [
         sh:path fairo:evidence ;
         sh:datatype xsd:string ;
-        sh:minCount 1 ;
         sh:minLength 1 ;
-        sh:message "A sub-principle result must include non-empty textual evidence." ;
+        sh:message "Legacy textual evidence must be a non-empty string." ;
+    ] ;
+
+    sh:property [
+        sh:path fairo:hasEvidence ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class fairo:Evidence ;
+        sh:message "Structured evidence must link to a FAIR-O Evidence entity." ;
+    ] ;
+
+    sh:property [
+        sh:path [ sh:alternativePath ( fairo:hasEvidence fairo:evidence ) ] ;
+        sh:minCount 1 ;
+        sh:message "A sub-principle result must include structured or legacy textual evidence." ;
     ] ;
 
     sh:property [

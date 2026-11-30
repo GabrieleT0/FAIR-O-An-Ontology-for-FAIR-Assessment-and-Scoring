@@ -4,6 +4,7 @@
 @prefix ftr: <https://w3id.org/ftr#> .
 @prefix fairVocab: <https://w3id.org/fair/principles/terms/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix sio: <https://semanticscience.org/resource/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -85,8 +86,16 @@ ex:F1Result42 a fairo:SubPrincipleResult ;
     fairo:assessmentScope fairo:DataScope ;
     fairo:value "0.5"^^xsd:decimal ;
     fairo:testResult fairo:Indeterminate ;
-    fairo:evidence "Unique identifier check passed; persistence check failed."@en ;
+    fairo:hasEvidence ex:uniqueIdentifierEvidence42, ex:persistentIdentifierEvidence42 ;
     fairo:computedUsing ex:algorithmF1 ;
     align:derivedFromTestResult ex:testResultUniqueID, ex:testResultPersistentID ;
     align:derivedFromBenchmarkScore ex:benchmarkScoreF1 ;
     prov:wasGeneratedBy ex:assessment42 .
+
+ex:uniqueIdentifierEvidence42 a fairo:Evidence ;
+    dct:description "Identifier is globally unique."@en ;
+    prov:wasDerivedFrom ex:testResultUniqueID .
+
+ex:persistentIdentifierEvidence42 a fairo:Evidence ;
+    dct:description "Identifier persistence could not be established."@en ;
+    prov:wasDerivedFrom ex:testResultPersistentID .

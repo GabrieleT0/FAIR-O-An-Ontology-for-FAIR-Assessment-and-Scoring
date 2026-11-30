@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
-from rdflib import Graph
+from rdflib import Dataset, Graph
 from pyshacl import validate
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -16,6 +16,7 @@ FORMAT_BY_SUFFIX = {
     ".turtle": "turtle",
     ".nt": "nt",
     ".nq": "nquads",
+    ".trig": "trig",
     ".n3": "n3",
     ".rdf": "xml",
     ".owl": "xml",
@@ -34,8 +35,9 @@ def load_graph(path: Path, label: str) -> Graph:
     if not path.exists():
         raise FileNotFoundError(f"{label} file does not exist: {path}")
 
-    graph = Graph()
-    graph.parse(path, format=guess_format(path))
+    rdf_format = guess_format(path)
+    graph = Dataset(default_union=True) if rdf_format in {"trig", "nquads"} else Graph()
+    graph.parse(path, format=rdf_format)
     return graph
 
 
