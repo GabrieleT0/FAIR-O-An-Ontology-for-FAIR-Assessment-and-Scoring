@@ -1,0 +1,4 @@
+File,Total,CLAR (All),MC (All),IMP (All),IoS (All)
+deepseek-reasoner_json,0.9,0.95,1.0,0.8,0.85
+deepseek-reasoner_md,0.862,1.0,0.9,0.75,0.8
+deepseek-reasoner_kg,0.875,1.0,0.95,0.7,0.85

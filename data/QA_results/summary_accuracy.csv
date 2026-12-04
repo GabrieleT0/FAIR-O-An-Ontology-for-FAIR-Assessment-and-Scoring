@@ -1,0 +1,21 @@
+File,Total,CLAR (All),MC (All),IMP (All),IoS (All)
+gpt-oss-120b_json,0.862,0.95,0.95,0.85,0.7
+gpt-oss-120b_md,0.888,0.95,0.9,0.9,0.8
+gpt-oss-120b_kg,0.838,0.9,0.9,0.8,0.75
+gpt-oss-20b_json,0.85,1.0,0.95,0.75,0.7
+gpt-oss-20b_md,0.825,1.0,0.9,0.7,0.7
+gpt-oss-20b_kg,0.725,0.9,0.8,0.55,0.65
+gemini-2.5-pro_json,0.888,1.0,1.0,0.75,0.8
+gemini-2.5-pro_md,0.888,1.0,0.95,0.9,0.7
+gemini-2.5-pro_kg,0.888,1.0,1.0,0.75,0.8
+deepseek-reasoner_json,0.9,0.95,1.0,0.8,0.85
+deepseek-reasoner_md,0.862,1.0,0.9,0.75,0.8
+deepseek-reasoner_kg,0.875,1.0,0.95,0.7,0.85
+llama-3.3-70b_json,0.75,0.9,0.9,0.6,0.6
+llama-3.3-70b_md,0.8,1.0,0.9,0.75,0.55
+llama-3.3-70b_kg,0.8,1.0,0.9,0.7,0.6
+gemini-2.5-pro_fair-o_kg,0.888,0.900,1.000,0.850,0.800
+deepseek-reasoner_fair-o_kg,0.912,0.950,1.000,0.850,0.850
+gpt-oss-20b_fair-o_kg,0.938,1.000,1.000,0.900,0.850
+gpt-oss-120b_fair-o_kg,0.812,0.800,0.950,0.750,0.750
+llama-3.3-70b_fair-o_kg,0.838,1.000,0.900,0.700,0.750

@@ -1,0 +1,4 @@
+File,Total,CLAR (All),MC (All),IMP (All),IoS (All)
+llama-3.3-70b_json,0.75,0.9,0.9,0.6,0.6
+llama-3.3-70b_md,0.8,1.0,0.9,0.75,0.55
+llama-3.3-70b_kg,0.8,1.0,0.9,0.7,0.6

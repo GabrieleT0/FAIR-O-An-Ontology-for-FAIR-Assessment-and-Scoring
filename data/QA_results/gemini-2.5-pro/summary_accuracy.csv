@@ -1,0 +1,4 @@
+File,Total,CLAR (All),MC (All),IMP (All),IoS (All)
+gemini-2.5-pro_json,0.888,1.0,1.0,0.75,0.8
+gemini-2.5-pro_md,0.888,1.0,0.95,0.9,0.7
+gemini-2.5-pro_kg,0.888,1.0,1.0,0.75,0.8

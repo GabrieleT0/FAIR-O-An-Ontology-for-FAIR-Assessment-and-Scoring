@@ -1,0 +1,4 @@
+File,Total,CLAR (All),MC (All),IMP (All),IoS (All)
+gpt-oss-120b_json,0.862,0.95,0.95,0.85,0.7
+gpt-oss-120b_md,0.888,0.95,0.9,0.9,0.8
+gpt-oss-120b_kg,0.838,0.9,0.9,0.8,0.75
