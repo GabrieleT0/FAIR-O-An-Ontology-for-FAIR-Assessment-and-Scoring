@@ -11,7 +11,7 @@
                            owl:imports <http://www.w3.org/2004/02/skos/core#> ,
                                        <http://www.w3.org/ns/prov#> ,
                                        <https://w3id.org/fair/principles/terms/FAIR-Vocabulary> ;
-                           <http://purl.org/dc/terms/bibliographicCitation> "Tuozzo, G., & Pellegrino, M. A. (2026). FAIR-O: An Ontology for FAIR Assessment and Scoring (Version 1.0) [Ontology]. Zenodo. http://doi.org/10.5281/zenodo.20027101" ;
+                           <http://purl.org/dc/terms/bibliographicCitation> "Tuozzo, G., & Pellegrino, M. A. (2026). FAIR-O: An Ontology for FAIR Assessment and Scoring (Version 1.1.0) [Ontology]. Zenodo. https://doi.org/10.5281/zenodo.23337643" ;
                            <http://purl.org/dc/terms/created> "2026-02-01"^^xsd:date ;
                            <http://purl.org/dc/terms/creator> "Gabriele Tuozzo and Maria Angela Pellegrino" ;
                            <http://purl.org/dc/terms/description> """The FAIR Assessment Ontology provides a structured and extensible model for representing the evaluation of digital resources against the FAIR (Findable, Accessible, Interoperable, Reusable) principles. It enables the formal description of assessment activities, detailed results at the level of individual FAIR sub-principles, and associated evidence, scoring functions, and computational methods. 
@@ -27,7 +27,7 @@
                                                               "ontology" ,
                                                               "research data" ;
                            <http://purl.org/dc/terms/title> "FAIR-O: An Ontology for FAIR Assessment and Scoring"@en ;
-                           <http://purl.org/ontology/bibo/doi> "10.5281/zenodo.20027101" ;
+                           <http://purl.org/ontology/bibo/doi> "10.5281/zenodo.23337643" ;
                            <http://purl.org/ontology/bibo/status> "Under Review" ;
                            <http://purl.org/vocab/vann/preferredNamespacePrefix> "fairo"@en ;
                            <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/fair-o#" ;
@@ -42,7 +42,7 @@
                            <http://xmlns.com/foaf/0.1/depiction> <https://raw.githubusercontent.com/GabrieleT0/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring/refs/heads/main/assets/diagram.png> ;
                            <http://xmlns.com/foaf/0.1/logo> <https://raw.githubusercontent.com/GabrieleT0/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring/refs/heads/main/assets/logo.png> ;
                            <https://schema.org/codeRepository> <https://github.com/GabrieleT0/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring> ;
-                           <https://schema.org/includedInDataCatalog> <https://zenodo.org/records/20027101> .
+                           <https://schema.org/includedInDataCatalog> <https://zenodo.org/records/23337643> .
 
 #################################################################
 #    Annotation properties
