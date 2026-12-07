@@ -17,18 +17,27 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/fair-o#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/fair-o#","name":"FAIR-O: An Ontology for FAIR Assessment and Scoring", "headline":"Document describing the ontology https://w3id.org/fair-o#", "dateReleased":"2026-02-01", "dateModified":"2026-10-13", "version":"1.1.0", "license":"https://creativecommons.org/licenses/by/4.0/", "codeRepository":"https://github.com/GabrieleT0/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring", "author":[{"@type":"Person","name":"Gabriele Tuozzo and Maria Angela Pellegrino"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/fair-o#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/fair-o#","name":"FAIR-O: An Ontology for FAIR Assessment and Scoring", "headline":"Document describing the ontology https://w3id.org/fair-o#", "datePublished":"2026-02-01", "dateModified":"2026-10-13", "version":"1.1.0", "license":"https://creativecommons.org/licenses/by/4.0/", "codeRepository":"https://github.com/GabrieleT0/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring", "author":[{"@type":"Person","name":"Gabriele Tuozzo and Maria Angela Pellegrino"}]}</script>
 
 <script src="resources/jquery.js"></script> 
-<script src="resources/marked.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
     <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
 function loadHash() {
   jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
-	var hash = location.hash;
-	if($(hash).offset()!=null){
-	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
-}
-	loadTOC();
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
 }
 function loadTOC(){
 	//process toc dynamically
@@ -56,13 +65,16 @@ function loadTOC(){
  $.fn.ignore = function(sel){
         return this.clone().find(sel||">*").remove().end();
  };    $(function(){
-      $("#abstract").load("sections/abstract-en.html"); 
-      $("#introduction").load("sections/introduction-en.html"); 
-      $("#nstable").load("sections/ns-en.html"); 
-      $("#overview").load("sections/overview-en.html"); 
-      $("#description").load("sections/description-en.html"); 
-      $("#references").load("sections/references-en.html"); 
-      $("#crossref").load("sections/crossref-en.html", null, loadHash); 
+      var loads = [];
+      function _ls(sel,url){var d=$.Deferred();$(sel).load(url,function(){d.resolve();});return d.promise();}
+      loads.push(_ls("#abstract","sections/abstract-en.html")); 
+      loads.push(_ls("#introduction","sections/introduction-en.html")); 
+      loads.push(_ls("#nstable","sections/ns-en.html")); 
+      loads.push(_ls("#overview","sections/overview-en.html")); 
+      loads.push(_ls("#description","sections/description-en.html")); 
+      loads.push(_ls("#references","sections/references-en.html")); 
+      loads.push(_ls("#crossref","sections/crossref-en.html")); 
+      $.when.apply($, loads).then(loadHash);
     });
     </script> 
   </head> 
@@ -73,13 +85,15 @@ function loadTOC(){
 <div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
 <h1>FAIR-O: An Ontology for FAIR Assessment and Scoring</h1>
 <img src="https://raw.githubusercontent.com/GabrieleT0/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring/refs/heads/main/assets/logo.png" width="50/">
-<h2>Release: 2026-02-01</h2>
+<h2>Release: 2026-10-13</h2>
 
 
 <dl>
 <dt>Modified on: 2026-10-13</dt>
 <dt>This version:</dt>
 <dd><a href="https://w3id.org/fair-o/1.1.0">https://w3id.org/fair-o/1.1.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/fair-o#">https://w3id.org/fair-o#</a></dd>
 <dt>Previous version:</dt>
 <dd><a href="https://w3id.org/fair-o/1.0.0">https://w3id.org/fair-o/1.0.0</a></dd>
 <dt>Revision:</dt>
@@ -103,9 +117,9 @@ function loadTOC(){
 <dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
 </dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
 <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd><dt>Cite as:</dt>
-<dd>Tuozzo, G., & Pellegrino, M. A. (2026). FAIR-O: An Ontology for FAIR Assessment and Scoring (Version 1.0) [Ontology]. Zenodo. http://doi.org/10.5281/zenodo.20027101</dd>
+<dd>Tuozzo, G., & Pellegrino, M. A. (2026). FAIR-O: An Ontology for FAIR Assessment and Scoring (Version 1.1.0) [Ontology]. Zenodo. https://doi.org/10.5281/zenodo.23337643</dd>
 <dt>DOI:</dt>
-<dd><a href="http://dx.doi.org/10.5281/zenodo.20027101"><img src ="https://img.shields.io/badge/DOI-10.5281/zenodo.20027101-blue.svg" alt="10.5281/zenodo.20027101" /></a></dd>
+<dd><a href="http://dx.doi.org/10.5281/zenodo.23337643"><img src ="https://img.shields.io/badge/DOI-10.5281/zenodo.23337643-blue.svg" alt="10.5281/zenodo.23337643" /></a></dd>
 <dt>Compatible with:</dt>
 <dd><a href="https://w3id.org/fair-o/1.0.0">https://w3id.org/fair-o/1.0.0</a></dd>
 <dt>Vocabulary maintained at:</dt>

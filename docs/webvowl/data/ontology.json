@@ -1,8 +1,32 @@
 {
-  "_comment" : "Created with OWL2VOWL (version 0.3.5), http://vowl.visualdataweb.org",
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
   "header" : {
     "languages" : [ "en", "undefined" ],
     "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "https://w3id.org/fair-o", "http://www.w3.org/2000/01/rdf-schema", "http://www.w3.org/ns/prov", "http://www.w3.org/2001/XMLSchema", "https://w3id.org/fair/principles/terms", "http://www.nanopub.org/nschema", "http://www.w3.org/2004/02/skos/core" ],
+    "prefixList" : {
+      "orcid" : "https://orcid.org/",
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "vann" : "http://purl.org/vocab/vann/",
+      "dcterms" : "http://purl.org/dc/terms/",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "latest" : "https://w3id.org/fair/principles/latest/FAIR-Vocabulary",
+      "dct" : "http://purl.org/dc/terms/",
+      "sub" : "https://w3id.org/fair/principles/np/FAIR-Vocabulary/RAET5spTgImGvHwx1aAbwCshWN9SUzthi9FkVoKME56xg#",
+      "fairVocab" : "https://w3id.org/fair/principles/terms/",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "this" : "https://w3id.org/fair/principles/np/FAIR-Vocabulary/RAET5spTgImGvHwx1aAbwCshWN9SUzthi9FkVoKME56xg",
+      "bibo" : "http://purl.org/ontology/bibo/",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "npx" : "http://purl.org/nanopub/x/",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "fairo" : "https://w3id.org/fair-o#",
+      "np" : "http://www.nanopub.org/nschema#",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "schema" : "https://schema.org/",
+      "foaf" : "http://xmlns.com/foaf/0.1/",
+      "fair" : "https://w3id.org/fair/principles/terms/"
+    },
     "title" : {
       "en" : "FAIR-O: An Ontology for FAIR Assessment and Scoring"
     },
@@ -13,7 +37,7 @@
       "en" : "The FAIR Assessment Ontology provides a structured and extensible model for representing the evaluation of digital resources against the FAIR (Findable, Accessible, Interoperable, Reusable) principles. It enables the formal description of assessment activities, detailed results at the level of individual FAIR sub-principles, and associated evidence, scoring functions, and computational methods. \n                       The ontology supports fine-grained tracking of assessment outcomes over time, allowing comparisons, reproducibility, and transparency in FAIR evaluations. It reuses and aligns with the official FAIR Vocabulary to ensure semantic consistency and interoperability with existing FAIR assessment frameworks and tools."
     },
     "comments" : {
-      "en" : "This ontology provides comprehensive FAIR assessment modeling. It reuses the official FAIR Vocabulary (https://w3id.org/fair/principles/terms/) for principle and sub-principle definitions."
+      "en" : "The FAIR Assessment Ontology is designed to model the process and outcomes of evaluating digital objects according to the FAIR principles. It captures FAIR assessments as provenance-aware activities, linking evaluated resources to detailed results for each FAIR sub-principle.\n                    Each assessment can include multiple sub-principle results, associated evidence, quantitative scores, and test outcomes (e.g., pass, fail, indeterminate). The ontology also models the computational aspects of FAIR evaluation, including scoring functions, calculation algorithms, and aggregation methods used to derive higher-level scores.\n                    The ontology is aligned with the FAIR Vocabulary (https://w3id.org/fair/principles/terms/) for the definition of principles and sub-principles, and reuses established standards such as PROV-O for provenance and SKOS for controlled vocabularies. This ensures interoperability with existing FAIR tools and supports integration into automated FAIR assessment pipelines."
     },
     "other" : {
       "priorVersion" : [ {
@@ -28,18 +52,7 @@
         "value" : "Gabriele Tuozzo and Maria Angela Pellegrino",
         "type" : "label"
       } ],
-      "created" : [ {
-        "identifier" : "created",
-        "language" : "undefined",
-        "value" : "2026-02-01",
-        "type" : "label"
-      } ],
       "subject" : [ {
-        "identifier" : "subject",
-        "language" : "undefined",
-        "value" : "assessment",
-        "type" : "label"
-      }, {
         "identifier" : "subject",
         "language" : "undefined",
         "value" : "research data",
@@ -47,7 +60,12 @@
       }, {
         "identifier" : "subject",
         "language" : "undefined",
-        "value" : "ontology",
+        "value" : "assessment",
+        "type" : "label"
+      }, {
+        "identifier" : "subject",
+        "language" : "undefined",
+        "value" : "FAIR principles",
         "type" : "label"
       }, {
         "identifier" : "subject",
@@ -57,7 +75,19 @@
       }, {
         "identifier" : "subject",
         "language" : "undefined",
-        "value" : "FAIR principles",
+        "value" : "ontology",
+        "type" : "label"
+      } ],
+      "created" : [ {
+        "identifier" : "created",
+        "language" : "undefined",
+        "value" : "2026-02-01",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "1.1.0",
         "type" : "label"
       } ],
       "source" : [ {
@@ -65,12 +95,6 @@
         "language" : "undefined",
         "value" : "https://www.go-fair.org/fair-principles/",
         "type" : "iri"
-      } ],
-      "versionInfo" : [ {
-        "identifier" : "versionInfo",
-        "language" : "undefined",
-        "value" : "1.1.0",
-        "type" : "label"
       } ],
       "title" : [ {
         "identifier" : "title",
@@ -99,7 +123,7 @@
       "includedInDataCatalog" : [ {
         "identifier" : "includedInDataCatalog",
         "language" : "undefined",
-        "value" : "https://zenodo.org/records/20027101",
+        "value" : "https://zenodo.org/records/23337643",
         "type" : "iri"
       } ],
       "preferredNamespacePrefix" : [ {
@@ -126,10 +150,10 @@
         "value" : "2026-10-13",
         "type" : "label"
       } ],
-      "bibliographicCitation" : [ {
-        "identifier" : "bibliographicCitation",
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
         "language" : "undefined",
-        "value" : "Tuozzo, G., & Pellegrino, M. A. (2026). FAIR-O: An Ontology for FAIR Assessment and Scoring (Version 1.0) [Ontology]. Zenodo. http://doi.org/10.5281/zenodo.20027101",
+        "value" : "https://w3id.org/fair-o#",
         "type" : "label"
       } ],
       "codeRepository" : [ {
@@ -138,16 +162,22 @@
         "value" : "https://github.com/GabrieleT0/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring",
         "type" : "iri"
       } ],
-      "preferredNamespaceUri" : [ {
-        "identifier" : "preferredNamespaceUri",
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
         "language" : "undefined",
-        "value" : "https://w3id.org/fair-o#",
+        "value" : "Tuozzo, G., & Pellegrino, M. A. (2026). FAIR-O: An Ontology for FAIR Assessment and Scoring (Version 1.1.0) [Ontology]. Zenodo. https://doi.org/10.5281/zenodo.23337643",
         "type" : "label"
       } ],
       "issued" : [ {
         "identifier" : "issued",
         "language" : "undefined",
         "value" : "2026-02-01",
+        "type" : "label"
+      } ],
+      "status" : [ {
+        "identifier" : "status",
+        "language" : "undefined",
+        "value" : "Under Review",
         "type" : "label"
       } ],
       "depiction" : [ {
@@ -159,13 +189,7 @@
       "doi" : [ {
         "identifier" : "doi",
         "language" : "undefined",
-        "value" : "10.5281/zenodo.20027101",
-        "type" : "label"
-      } ],
-      "status" : [ {
-        "identifier" : "status",
-        "language" : "undefined",
-        "value" : "Under Review",
+        "value" : "10.5281/zenodo.23337643",
         "type" : "label"
       } ]
     }
@@ -184,7 +208,7 @@
     "id" : "14",
     "type" : "owl:Class"
   }, {
-    "id" : "19",
+    "id" : "17",
     "type" : "owl:Class"
   }, {
     "id" : "43",
@@ -193,7 +217,7 @@
     "id" : "24",
     "type" : "owl:Class"
   }, {
-    "id" : "21",
+    "id" : "19",
     "type" : "owl:Class"
   }, {
     "id" : "47",
@@ -205,10 +229,10 @@
     "id" : "34",
     "type" : "owl:Class"
   }, {
-    "id" : "52",
+    "id" : "26",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "50",
+    "id" : "52",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "53",
@@ -217,61 +241,61 @@
     "id" : "54",
     "type" : "owl:Thing"
   }, {
-    "id" : "28",
+    "id" : "55",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "26",
+    "id" : "56",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "37",
     "type" : "owl:Class"
   }, {
-    "id" : "56",
+    "id" : "58",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "7",
     "type" : "owl:Class"
   }, {
-    "id" : "57",
+    "id" : "59",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "8",
     "type" : "owl:Class"
   }, {
-    "id" : "68",
+    "id" : "70",
     "type" : "owl:unionOf"
   }, {
-    "id" : "65",
+    "id" : "45",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "42",
-    "type" : "rdfs:Datatype"
-  }, {
-    "id" : "69",
-    "type" : "rdfs:Datatype"
-  }, {
-    "id" : "70",
+    "id" : "28",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "71",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "45",
+    "id" : "62",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "42",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "49",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "72",
     "type" : "owl:Class"
   }, {
-    "id" : "18",
+    "id" : "22",
     "type" : "owl:Class"
   }, {
-    "id" : "20",
+    "id" : "18",
     "type" : "owl:Class"
   }, {
     "id" : "15",
     "type" : "owl:Class"
   }, {
-    "id" : "22",
+    "id" : "20",
     "type" : "owl:Class"
   }, {
     "id" : "32",
@@ -484,9 +508,9 @@
       "IRI-based" : "Entity",
       "undefined" : "Entity"
     },
-    "subClasses" : [ "20", "21", "22" ],
+    "subClasses" : [ "18", "19", "20" ],
     "attributes" : [ "external" ],
-    "id" : "19"
+    "id" : "17"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#ConceptScheme",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -547,8 +571,8 @@
     "comment" : {
       "en" : "A mathematical or logical function that maps assessment evidence to a numeric score for a sub-principle."
     },
-    "id" : "21",
-    "superClasses" : [ "19" ]
+    "id" : "19",
+    "superClasses" : [ "17" ]
   }, {
     "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
     "id" : "47",
@@ -577,16 +601,16 @@
     "id" : "34",
     "superClasses" : [ "32" ]
   }, {
-    "iri" : "http://www.w3.org/2001/XMLSchema#anyURI",
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "52",
+    "id" : "26",
     "label" : {
-      "IRI-based" : "anyURI"
+      "IRI-based" : "decimal"
     }
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "50",
+    "id" : "52",
     "label" : {
       "IRI-based" : "decimal"
     }
@@ -609,14 +633,14 @@
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "28",
+    "id" : "55",
     "label" : {
       "IRI-based" : "decimal"
     }
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "26",
+    "id" : "56",
     "label" : {
       "IRI-based" : "decimal"
     }
@@ -639,23 +663,23 @@
       "isDefinedBy" : [ {
         "identifier" : "isDefinedBy",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov-o#",
+        "value" : "http://www.w3.org/ns/prov#",
         "type" : "iri"
       }, {
         "identifier" : "isDefinedBy",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#",
+        "value" : "http://www.w3.org/ns/prov-o#",
         "type" : "iri"
       } ],
       "dm" : [ {
         "identifier" : "dm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-dm.html#term-agent",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent",
         "type" : "label"
       }, {
         "identifier" : "dm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent",
+        "value" : "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-dm.html#term-agent",
         "type" : "label"
       } ],
       "definition" : [ {
@@ -701,7 +725,7 @@
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "56",
+    "id" : "58",
     "label" : {
       "IRI-based" : "decimal"
     }
@@ -721,7 +745,7 @@
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "57",
+    "id" : "59",
     "label" : {
       "IRI-based" : "decimal"
     }
@@ -763,14 +787,35 @@
   }, {
     "instances" : 0,
     "union" : [ "15", "1" ],
-    "attributes" : [ "anonymous", "union" ],
-    "id" : "68"
+    "attributes" : [ "union", "anonymous" ],
+    "id" : "70"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "45",
+    "label" : {
+      "IRI-based" : "string"
+    }
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "65",
+    "id" : "28",
     "label" : {
       "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "71",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#anyURI",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "62",
+    "label" : {
+      "IRI-based" : "anyURI"
     }
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#string",
@@ -780,32 +825,11 @@
       "IRI-based" : "string"
     }
   }, {
-    "iri" : "http://www.w3.org/2001/XMLSchema#string",
-    "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "69",
-    "label" : {
-      "IRI-based" : "string"
-    }
-  }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "70",
+    "id" : "49",
     "label" : {
       "IRI-based" : "decimal"
-    }
-  }, {
-    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
-    "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "71",
-    "label" : {
-      "IRI-based" : "decimal"
-    }
-  }, {
-    "iri" : "http://www.w3.org/2001/XMLSchema#string",
-    "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "45",
-    "label" : {
-      "IRI-based" : "string"
     }
   }, {
     "iri" : "http://www.nanopub.org/nschema#Nanopublication",
@@ -824,21 +848,21 @@
           "value" : "https://w3id.org/fair/principles/np/FAIR-Vocabulary/RAET5spTgImGvHwx1aAbwCshWN9SUzthi9FkVoKME56xg#provenance",
           "type" : "iri"
         } ],
-        "creator" : [ {
-          "identifier" : "creator",
-          "language" : "undefined",
-          "value" : "https://orcid.org/0000-0002-1267-0234",
-          "type" : "iri"
-        }, {
-          "identifier" : "creator",
-          "language" : "undefined",
-          "value" : "https://orcid.org/0000-0003-4727-9435",
-          "type" : "iri"
-        } ],
         "hasAssertion" : [ {
           "identifier" : "hasAssertion",
           "language" : "undefined",
           "value" : "https://w3id.org/fair/principles/np/FAIR-Vocabulary/RAET5spTgImGvHwx1aAbwCshWN9SUzthi9FkVoKME56xg#assertion",
+          "type" : "iri"
+        } ],
+        "creator" : [ {
+          "identifier" : "creator",
+          "language" : "undefined",
+          "value" : "https://orcid.org/0000-0003-4727-9435",
+          "type" : "iri"
+        }, {
+          "identifier" : "creator",
+          "language" : "undefined",
+          "value" : "https://orcid.org/0000-0002-1267-0234",
           "type" : "iri"
         } ],
         "hasPublicationInfo" : [ {
@@ -880,7 +904,7 @@
       "IRI-based" : "FAIR-SubPrinciple"
     },
     "attributes" : [ "external" ],
-    "id" : "18"
+    "id" : "22"
   }, {
     "iri" : "https://w3id.org/fair-o#Evidence",
     "baseIri" : "https://w3id.org/fair-o",
@@ -892,8 +916,8 @@
     "comment" : {
       "en" : "An information artifact used to justify a FAIR assessment result, such as a recorded observation, test output, or supporting report. Evidence may support, contradict, or qualify a conclusion. Evidence can be described using dcterms:description, linked to supporting resources using dcterms:source, and enriched with PROV-O provenance, such as prov:wasDerivedFrom, prov:wasGeneratedBy, prov:wasAttributedTo, and prov:generatedAtTime. No particular evidence format or type vocabulary is required."
     },
-    "id" : "20",
-    "superClasses" : [ "19" ]
+    "id" : "18",
+    "superClasses" : [ "17" ]
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#Collection",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -936,8 +960,8 @@
     "comment" : {
       "en" : "The assessment result for a specific FAIR sub-principle (e.g., F1, A1.1, I2)."
     },
-    "id" : "22",
-    "superClasses" : [ "19" ]
+    "id" : "20",
+    "superClasses" : [ "17" ]
   }, {
     "iri" : "http://www.w3.org/ns/prov#Plan",
     "baseIri" : "http://www.w3.org/ns/prov",
@@ -1006,13 +1030,13 @@
     "id" : "16",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "17",
-    "type" : "owl:objectProperty"
-  }, {
-    "id" : "3",
+    "id" : "21",
     "type" : "owl:objectProperty"
   }, {
     "id" : "23",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "3",
     "type" : "owl:objectProperty"
   }, {
     "id" : "25",
@@ -1051,11 +1075,11 @@
     "id" : "41",
     "type" : "owl:datatypeProperty"
   }, {
-    "id" : "13",
-    "type" : "owl:objectProperty"
-  }, {
     "id" : "44",
     "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "13",
+    "type" : "owl:objectProperty"
   }, {
     "id" : "4",
     "type" : "owl:objectProperty"
@@ -1063,7 +1087,7 @@
     "id" : "48",
     "type" : "owl:datatypeProperty"
   }, {
-    "id" : "49",
+    "id" : "50",
     "type" : "owl:datatypeProperty"
   }, {
     "id" : "51",
@@ -1072,28 +1096,28 @@
     "id" : "5",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "58",
-    "type" : "owl:objectProperty"
-  }, {
-    "id" : "59",
-    "type" : "owl:datatypeProperty"
-  }, {
     "id" : "60",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "55",
-    "type" : "owl:objectProperty"
+    "id" : "61",
+    "type" : "owl:datatypeProperty"
   }, {
     "id" : "63",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "64",
-    "type" : "owl:datatypeProperty"
+    "id" : "65",
+    "type" : "owl:objectProperty"
   }, {
-    "id" : "66",
+    "id" : "57",
     "type" : "owl:objectProperty"
   }, {
     "id" : "67",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "68",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "69",
     "type" : "owl:disjointWith"
   }, {
     "id" : "73",
@@ -1111,7 +1135,7 @@
     "id" : "76",
     "type" : "owl:disjointWith"
   }, {
-    "id" : "61",
+    "id" : "64",
     "type" : "owl:objectProperty"
   }, {
     "id" : "77",
@@ -1123,7 +1147,7 @@
     "id" : "79",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "62",
+    "id" : "66",
     "type" : "owl:objectProperty"
   }, {
     "id" : "12",
@@ -1138,10 +1162,10 @@
     "id" : "82",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "2",
+    "id" : "83",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "83",
+    "id" : "2",
     "type" : "owl:objectProperty"
   }, {
     "id" : "84",
@@ -1186,7 +1210,7 @@
     },
     "domain" : "1",
     "subproperty" : [ "2", "3", "4", "5" ],
-    "attributes" : [ "external", "object" ],
+    "attributes" : [ "object", "external" ],
     "id" : "0"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#broadMatch",
@@ -1213,7 +1237,7 @@
     },
     "superproperty" : [ "13", "5" ],
     "domain" : "11",
-    "attributes" : [ "external", "object" ],
+    "attributes" : [ "object", "external" ],
     "id" : "10"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#narrower",
@@ -1250,7 +1274,7 @@
     "comment" : {
       "en" : "Narrower concepts are typically rendered as children in a concept hierarchy (tree)."
     },
-    "attributes" : [ "external", "object" ],
+    "attributes" : [ "object", "external" ],
     "id" : "16"
   }, {
     "iri" : "https://w3id.org/fair-o#appliesTo",
@@ -1260,12 +1284,26 @@
       "IRI-based" : "appliesTo",
       "en" : "applies to"
     },
-    "domain" : "18",
+    "domain" : "22",
     "comment" : {
       "en" : "Indicates whether a sub-principle applies to data, metadata, or both."
     },
     "attributes" : [ "object" ],
-    "id" : "17"
+    "id" : "21"
+  }, {
+    "iri" : "https://w3id.org/fair-o#computedUsing",
+    "baseIri" : "https://w3id.org/fair-o",
+    "range" : "24",
+    "label" : {
+      "IRI-based" : "computedUsing",
+      "en" : "computed using"
+    },
+    "domain" : "20",
+    "comment" : {
+      "en" : "Links a sub-principle result to the algorithm used to compute it."
+    },
+    "attributes" : [ "object" ],
+    "id" : "23"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#broaderTransitive",
     "inverse" : "2",
@@ -1298,22 +1336,8 @@
     "superproperty" : [ "0" ],
     "domain" : "11",
     "subproperty" : [ "13" ],
-    "attributes" : [ "external", "object", "transitive" ],
+    "attributes" : [ "transitive", "object", "external" ],
     "id" : "3"
-  }, {
-    "iri" : "https://w3id.org/fair-o#computedUsing",
-    "baseIri" : "https://w3id.org/fair-o",
-    "range" : "24",
-    "label" : {
-      "IRI-based" : "computedUsing",
-      "en" : "computed using"
-    },
-    "domain" : "22",
-    "comment" : {
-      "en" : "Links a sub-principle result to the algorithm used to compute it."
-    },
-    "attributes" : [ "object" ],
-    "id" : "23"
   }, {
     "iri" : "https://w3id.org/fair-o#iScore",
     "baseIri" : "https://w3id.org/fair-o",
@@ -1336,7 +1360,7 @@
       "IRI-based" : "value",
       "en" : "value"
     },
-    "domain" : "22",
+    "domain" : "20",
     "comment" : {
       "en" : "The numeric value assigned to the sub-principle result."
     },
@@ -1345,27 +1369,27 @@
   }, {
     "range" : "15",
     "domain" : "14",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "29"
   }, {
-    "range" : "19",
-    "domain" : "22",
-    "attributes" : [ "anonymous", "object" ],
+    "range" : "17",
+    "domain" : "20",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "30"
   }, {
     "range" : "32",
     "domain" : "24",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "31"
   }, {
     "range" : "32",
     "domain" : "34",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "33"
   }, {
     "range" : "1",
     "domain" : "9",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "35"
   }, {
     "iri" : "https://w3id.org/fair-o#implementedBy",
@@ -1384,17 +1408,17 @@
   }, {
     "range" : "1",
     "domain" : "8",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "38"
   }, {
-    "range" : "19",
-    "domain" : "21",
-    "attributes" : [ "anonymous", "object" ],
+    "range" : "17",
+    "domain" : "19",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "39"
   }, {
-    "range" : "19",
-    "domain" : "20",
-    "attributes" : [ "anonymous", "object" ],
+    "range" : "17",
+    "domain" : "18",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "40"
   }, {
     "iri" : "https://w3id.org/fair-o#algorithmDescription",
@@ -1410,6 +1434,20 @@
     },
     "attributes" : [ "datatype" ],
     "id" : "41"
+  }, {
+    "iri" : "https://w3id.org/fair-o#formula",
+    "baseIri" : "https://w3id.org/fair-o",
+    "range" : "45",
+    "label" : {
+      "IRI-based" : "formula",
+      "en" : "formula"
+    },
+    "domain" : "11",
+    "comment" : {
+      "en" : "A textual or mathematical representation of the scoring formula."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "44"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#broader",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -1444,22 +1482,8 @@
     "comment" : {
       "en" : "Broader concepts are typically rendered as parents in a concept hierarchy (tree)."
     },
-    "attributes" : [ "external", "object" ],
+    "attributes" : [ "object", "external" ],
     "id" : "13"
-  }, {
-    "iri" : "https://w3id.org/fair-o#formula",
-    "baseIri" : "https://w3id.org/fair-o",
-    "range" : "45",
-    "label" : {
-      "IRI-based" : "formula",
-      "en" : "formula"
-    },
-    "domain" : "11",
-    "comment" : {
-      "en" : "A textual or mathematical representation of the scoring formula."
-    },
-    "attributes" : [ "datatype" ],
-    "id" : "44"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#related",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -1488,8 +1512,22 @@
     "comment" : {
       "en" : "skos:related is disjoint with skos:broaderTransitive"
     },
-    "attributes" : [ "symmetric", "external", "object" ],
+    "attributes" : [ "symmetric", "object", "external" ],
     "id" : "4"
+  }, {
+    "iri" : "https://w3id.org/fair-o#rScore",
+    "baseIri" : "https://w3id.org/fair-o",
+    "range" : "49",
+    "label" : {
+      "IRI-based" : "rScore",
+      "en" : "R score"
+    },
+    "domain" : "7",
+    "comment" : {
+      "en" : "An aggregate score for the Reusable principle."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "48"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#notation",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -1519,26 +1557,12 @@
       "en" : "notation"
     },
     "domain" : "11",
-    "attributes" : [ "external", "datatype" ],
-    "id" : "48"
-  }, {
-    "iri" : "https://w3id.org/fair-o#rScore",
-    "baseIri" : "https://w3id.org/fair-o",
-    "range" : "50",
-    "label" : {
-      "IRI-based" : "rScore",
-      "en" : "R score"
-    },
-    "domain" : "7",
-    "comment" : {
-      "en" : "An aggregate score for the Reusable principle."
-    },
-    "attributes" : [ "datatype" ],
-    "id" : "49"
+    "attributes" : [ "datatype", "external" ],
+    "id" : "50"
   }, {
     "range" : "6",
     "domain" : "7",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "51"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#mappingRelation",
@@ -1564,11 +1588,11 @@
     },
     "superproperty" : [ "0" ],
     "domain" : "11",
-    "subproperty" : [ "55", "46", "12", "10" ],
+    "subproperty" : [ "46", "57", "12", "10" ],
     "comment" : {
       "en" : "These concept mapping relations mirror semantic relations, and the data model defined below is similar (with the exception of skos:exactMatch) to the data model defined for semantic relations. A distinct vocabulary is provided for concept mapping relations, to provide a convenient way to differentiate links within a concept scheme from links between concept schemes. However, this pattern of usage is not a formal requirement of the SKOS data model, and relies on informal definitions of best practice."
     },
-    "attributes" : [ "external", "object" ],
+    "attributes" : [ "object", "external" ],
     "id" : "5"
   }, {
     "iri" : "https://w3id.org/fair-o#wasAssessedBy",
@@ -1578,16 +1602,16 @@
       "IRI-based" : "wasAssessedBy",
       "en" : "was assessed by"
     },
-    "domain" : "19",
+    "domain" : "17",
     "comment" : {
       "en" : "Links a resource to a FAIR assessment that evaluated it."
     },
     "attributes" : [ "object" ],
-    "id" : "58"
+    "id" : "60"
   }, {
     "iri" : "https://w3id.org/fair-o#sourceCode",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "52",
+    "range" : "62",
     "label" : {
       "IRI-based" : "sourceCode",
       "en" : "source code"
@@ -1597,7 +1621,7 @@
       "en" : "URI pointing to the source code implementing this algorithm."
     },
     "attributes" : [ "datatype" ],
-    "id" : "59"
+    "id" : "61"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#inScheme",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -1627,9 +1651,23 @@
       "en" : "is in scheme"
     },
     "domain" : "54",
-    "subproperty" : [ "61" ],
-    "attributes" : [ "external", "object" ],
-    "id" : "60"
+    "subproperty" : [ "64" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "63"
+  }, {
+    "iri" : "https://w3id.org/fair-o#hasEvidence",
+    "baseIri" : "https://w3id.org/fair-o",
+    "range" : "18",
+    "label" : {
+      "IRI-based" : "hasEvidence",
+      "en" : "has evidence"
+    },
+    "domain" : "20",
+    "comment" : {
+      "en" : "Links a sub-principle result to an evidence item used to justify it. A result may link to multiple evidence items. This property is the preferred representation for structured evidence; the textual fairo:evidence property remains available for backward compatibility."
+    },
+    "attributes" : [ "object" ],
+    "id" : "65"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#closeMatch",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -1654,27 +1692,13 @@
     },
     "superproperty" : [ "5" ],
     "domain" : "11",
-    "subproperty" : [ "62" ],
-    "attributes" : [ "symmetric", "external", "object" ],
-    "id" : "55"
-  }, {
-    "iri" : "https://w3id.org/fair-o#hasEvidence",
-    "baseIri" : "https://w3id.org/fair-o",
-    "range" : "20",
-    "label" : {
-      "IRI-based" : "hasEvidence",
-      "en" : "has evidence"
-    },
-    "domain" : "22",
-    "comment" : {
-      "en" : "Links a sub-principle result to an evidence item used to justify it. A result may link to multiple evidence items. This property is the preferred representation for structured evidence; the textual fairo:evidence property remains available for backward compatibility."
-    },
-    "attributes" : [ "object" ],
-    "id" : "63"
+    "subproperty" : [ "66" ],
+    "attributes" : [ "symmetric", "object", "external" ],
+    "id" : "57"
   }, {
     "iri" : "https://w3id.org/fair-o#aScore",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "65",
+    "range" : "55",
     "label" : {
       "IRI-based" : "aScore",
       "en" : "A score"
@@ -1684,10 +1708,10 @@
       "en" : "An aggregate score for the Accessible principle."
     },
     "attributes" : [ "datatype" ],
-    "id" : "64"
+    "id" : "67"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#hasTopConcept",
-    "inverse" : "61",
+    "inverse" : "64",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
     "range" : "1",
     "annotations" : {
@@ -1709,17 +1733,17 @@
       "en" : "has top concept"
     },
     "domain" : "43",
-    "attributes" : [ "external", "object" ],
-    "id" : "66"
+    "attributes" : [ "object", "external" ],
+    "id" : "68"
   }, {
-    "range" : "43",
-    "domain" : "1",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "67"
+    "range" : "1",
+    "domain" : "43",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "69"
   }, {
     "iri" : "https://w3id.org/fair-o#fScore",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "70",
+    "range" : "59",
     "label" : {
       "IRI-based" : "fScore",
       "en" : "F score"
@@ -1754,7 +1778,7 @@
     },
     "superproperty" : [ "4", "5" ],
     "domain" : "11",
-    "attributes" : [ "symmetric", "external", "object" ],
+    "attributes" : [ "symmetric", "object", "external" ],
     "id" : "46"
   }, {
     "iri" : "https://w3id.org/fair-o#usesAggregationMethod",
@@ -1771,14 +1795,14 @@
     "attributes" : [ "object" ],
     "id" : "74"
   }, {
-    "range" : "1",
-    "domain" : "15",
-    "attributes" : [ "anonymous", "object" ],
-    "id" : "75"
-  }, {
     "range" : "43",
     "domain" : "15",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "75"
+  }, {
+    "range" : "1",
+    "domain" : "15",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "76"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#topConceptOf",
@@ -1802,14 +1826,14 @@
       "IRI-based" : "topConceptOf",
       "en" : "is top concept in scheme"
     },
-    "superproperty" : [ "60" ],
+    "superproperty" : [ "63" ],
     "domain" : "1",
-    "attributes" : [ "external", "object" ],
-    "id" : "61"
+    "attributes" : [ "object", "external" ],
+    "id" : "64"
   }, {
     "iri" : "https://w3id.org/fair-o#fairScore",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "71",
+    "range" : "58",
     "label" : {
       "IRI-based" : "fairScore",
       "en" : "overall score"
@@ -1823,12 +1847,12 @@
   }, {
     "iri" : "https://w3id.org/fair-o#forSubPrinciple",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "18",
+    "range" : "22",
     "label" : {
       "IRI-based" : "forSubPrinciple",
       "en" : "for sub-principle"
     },
-    "domain" : "22",
+    "domain" : "20",
     "comment" : {
       "en" : "Links a sub-principle result to the specific FAIR sub-principle it evaluates (defined in the official FAIR Vocabulary)."
     },
@@ -1837,7 +1861,7 @@
   }, {
     "iri" : "https://w3id.org/fair-o#appliesScoringFunction",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "21",
+    "range" : "19",
     "label" : {
       "IRI-based" : "appliesScoringFunction",
       "en" : "applies scoring function"
@@ -1870,13 +1894,13 @@
       "IRI-based" : "exactMatch",
       "en" : "has exact match"
     },
-    "superproperty" : [ "55" ],
+    "superproperty" : [ "57" ],
     "domain" : "11",
     "comment" : {
       "en" : "skos:exactMatch is disjoint with each of the properties skos:broadMatch and skos:relatedMatch."
     },
-    "attributes" : [ "symmetric", "external", "object", "transitive" ],
-    "id" : "62"
+    "attributes" : [ "transitive", "symmetric", "object", "external" ],
+    "id" : "66"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#narrowMatch",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -1901,12 +1925,12 @@
     },
     "superproperty" : [ "16", "5" ],
     "domain" : "11",
-    "attributes" : [ "external", "object" ],
+    "attributes" : [ "object", "external" ],
     "id" : "12"
   }, {
     "iri" : "https://w3id.org/fair-o#evidence",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "69",
+    "range" : "71",
     "annotations" : {
       "seeAlso" : [ {
         "identifier" : "seeAlso",
@@ -1919,7 +1943,7 @@
       "IRI-based" : "evidence",
       "en" : "evidence"
     },
-    "domain" : "22",
+    "domain" : "20",
     "comment" : {
       "en" : "Textual evidence supporting the sub-principle result. Retained for backward compatibility; use fairo:hasEvidence to link to structured evidence with descriptions, supporting resources, and provenance. Textual and structured evidence may be used independently or together."
     },
@@ -1933,7 +1957,7 @@
       "IRI-based" : "minValue",
       "en" : "minimum value"
     },
-    "domain" : "21",
+    "domain" : "19",
     "comment" : {
       "en" : "The minimum possible score this function can produce."
     },
@@ -1942,7 +1966,7 @@
   }, {
     "iri" : "https://w3id.org/fair-o#hasSubPrincipleResult",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "22",
+    "range" : "20",
     "label" : {
       "IRI-based" : "hasSubPrincipleResult",
       "en" : "has sub-principle result"
@@ -1953,6 +1977,20 @@
     },
     "attributes" : [ "object" ],
     "id" : "82"
+  }, {
+    "iri" : "https://w3id.org/fair-o#testResult",
+    "baseIri" : "https://w3id.org/fair-o",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "testResult",
+      "en" : "test result"
+    },
+    "domain" : "20",
+    "comment" : {
+      "en" : "The outcome of the test for the sub-principle."
+    },
+    "attributes" : [ "object" ],
+    "id" : "83"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#narrowerTransitive",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -1984,22 +2022,8 @@
     "superproperty" : [ "0" ],
     "domain" : "11",
     "subproperty" : [ "16" ],
-    "attributes" : [ "external", "object", "transitive" ],
+    "attributes" : [ "transitive", "object", "external" ],
     "id" : "2"
-  }, {
-    "iri" : "https://w3id.org/fair-o#testResult",
-    "baseIri" : "https://w3id.org/fair-o",
-    "range" : "9",
-    "label" : {
-      "IRI-based" : "testResult",
-      "en" : "test result"
-    },
-    "domain" : "22",
-    "comment" : {
-      "en" : "The outcome of the test for the sub-principle."
-    },
-    "attributes" : [ "object" ],
-    "id" : "83"
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#memberList",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
@@ -2026,17 +2050,17 @@
     "comment" : {
       "en" : "For any resource, every item in the list given as the value of the\n      skos:memberList property is also a value of the skos:member property."
     },
-    "attributes" : [ "external", "object", "functional" ],
+    "attributes" : [ "functional", "object", "external" ],
     "id" : "84"
   }, {
     "iri" : "https://w3id.org/fair-o#maxValue",
     "baseIri" : "https://w3id.org/fair-o",
-    "range" : "57",
+    "range" : "52",
     "label" : {
       "IRI-based" : "maxValue",
       "en" : "maximum value"
     },
-    "domain" : "21",
+    "domain" : "19",
     "comment" : {
       "en" : "The maximum possible score this function can produce."
     },
@@ -2050,7 +2074,7 @@
       "IRI-based" : "assessmentScope",
       "en" : "assessment scope"
     },
-    "domain" : "22",
+    "domain" : "20",
     "comment" : {
       "en" : "Indicates whether the sub-principle result pertains to data, metadata, or both."
     },
@@ -2059,7 +2083,7 @@
   }, {
     "iri" : "http://www.w3.org/2004/02/skos/core#member",
     "baseIri" : "http://www.w3.org/2004/02/skos/core",
-    "range" : "68",
+    "range" : "70",
     "annotations" : {
       "isDefinedBy" : [ {
         "identifier" : "isDefinedBy",
@@ -2079,7 +2103,7 @@
       "en" : "has member"
     },
     "domain" : "15",
-    "attributes" : [ "external", "object" ],
+    "attributes" : [ "object", "external" ],
     "id" : "87"
   } ]
 }

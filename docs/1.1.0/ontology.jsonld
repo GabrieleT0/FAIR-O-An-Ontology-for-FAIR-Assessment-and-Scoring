@@ -161,7 +161,7 @@
       ],
       "http://purl.org/dc/terms/bibliographicCitation": [
         {
-          "@value": "Tuozzo, G., & Pellegrino, M. A. (2026). FAIR-O: An Ontology for FAIR Assessment and Scoring (Version 1.0) [Ontology]. Zenodo. http://doi.org/10.5281/zenodo.20027101"
+          "@value": "Tuozzo, G., & Pellegrino, M. A. (2026). FAIR-O: An Ontology for FAIR Assessment and Scoring (Version 1.1.0) [Ontology]. Zenodo. https://doi.org/10.5281/zenodo.23337643"
         }
       ],
       "http://purl.org/dc/terms/created": [
@@ -233,7 +233,7 @@
       ],
       "http://purl.org/ontology/bibo/doi": [
         {
-          "@value": "10.5281/zenodo.20027101"
+          "@value": "10.5281/zenodo.23337643"
         }
       ],
       "http://purl.org/ontology/bibo/status": [
@@ -315,7 +315,7 @@
       ],
       "https://schema.org/includedInDataCatalog": [
         {
-          "@id": "https://zenodo.org/records/20027101"
+          "@id": "https://zenodo.org/records/23337643"
         }
       ]
     },
