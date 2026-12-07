@@ -35,6 +35,22 @@ FAIR-O provides a structured and extensible model for representing the evaluatio
 - WebVOWL visualization: [https://gabrielet0.github.io/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring/webvowl/index.html#](https://gabrielet0.github.io/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring/webvowl/index.html#)
 - Provenance report: [https://gabrielet0.github.io/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring/provenance/provenance-en.html](https://gabrielet0.github.io/FAIR-O-An-Ontology-for-FAIR-Assessment-and-Scoring/provenance/provenance-en.html)
 
+### FOOPS! assessment of FAIR-O
+
+On 2026-12-06, FOOPS! assessed the published ontology at `https://w3id.org/fair-o`, identified version 1.1.0, and returned an overall score of 1.0. All 24 checks passed. Reviewers can inspect each check’s explanation and test counts in the [full JSON report](results/FOOPS/fair-o-2026-12-06.json).
+
+To repeat the assessment from the repository root, send the ontology IRI to the [FOOPS! API](https://w3id.org/foops/api). The command saves each new response under its UTC timestamp so the review snapshot stays available.
+
+```bash
+response=$(mktemp)
+curl --fail --silent --show-error --max-time 180 \
+  -H 'Accept: application/json' -H 'Content-Type: application/json' \
+  --data '{"ontologyUri":"https://w3id.org/fair-o"}' \
+  --output "$response" https://foops.linkeddata.es/assessOntology &&
+  python3 -m json.tool "$response" "results/FOOPS/fair-o-$(date -u +%Y%m%dT%H%M%SZ).json"
+rm -f "$response"
+```
+
 ## Queries and results
 
 The [queries](queries) folder contains competency queries (CQ1-CQ17) that exercise key modeling features of FAIR-O. The [results](results) folder includes example outputs and a summary CSV.
