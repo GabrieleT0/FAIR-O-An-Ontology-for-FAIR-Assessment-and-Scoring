@@ -132,6 +132,7 @@ jobs:
           mkdir -p docs/ftr-alignment
           cp -R /tmp/widoco-alignment-output/. docs/ftr-alignment/
           cp FAIR-O_FTR_alignment.ttl docs/ftr-alignment/ontology.ttl
+          cp widoco-sections/ftr-alignment/*.html docs/ftr-alignment/sections/
 
           if [ -f docs/ftr-alignment/index-en.html ]; then
             cp docs/ftr-alignment/index-en.html docs/ftr-alignment/index.html
